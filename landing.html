@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<title>Реєстрація на курс</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 10px; }
+  h1 { color: #2c3e50; }
+  button { background-color: #3498db; color: white; border: none; padding: 12px 25px; font-size: 18px; cursor: pointer; border-radius: 5px; }
+  button:hover { background-color: #2980b9; }
+</style>
+</head>
+<body>
+  <h1>Ласкаво просимо на курс!</h1>
+  <p>Натисніть кнопку нижче, щоб зареєструватися.</p>
+  <button id="registerBtn">Зареєструватися</button>
+
+<script>
+  // Функція для читання параметрів з URL
+  function getQueryParam(param) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+
+  // Вставте сюди посилання на вашу Google Form
+  const baseFormURL = 'https://forms.gle/hSXYSeF2oxMqu9Lk7';
+
+  // Вставте сюди ID поля Google Form для реферального коду
+  // Формат entry.xxxxxxxx - знайдемо в наступному кроці
+  const referralFieldEntry = 'entry.2074227052';
+
+  const ref = getQueryParam('ref') || '';
+
+  // Формуємо URL з параметром реферального коду
+  const finalURL = ref ? baseFormURL + '&' + referralFieldEntry + '=' + encodeURIComponent(ref) : baseFormURL;
+
+  document.getElementById('registerBtn').onclick = function() {
+    window.location.href = finalURL;
+  };
+</script>
+</body>
+</html>
